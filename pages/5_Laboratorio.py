@@ -30,7 +30,7 @@ def jugar_dados():
     return dado1 + dado2
 
 
-def crear_excel(juego_nombre, n, evento, tabla, convergencia):
+def crear_excel(juego_nombre, n, evento, tabla, convergencia, fecha):
     libro = Workbook()
     negrita = Font(bold=True, color="FFFFFF")
     relleno = PatternFill("solid", fgColor="4472C4")
