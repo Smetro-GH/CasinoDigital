@@ -30,8 +30,7 @@ def jugar_dados():
     return dado1 + dado2
 
 
-def crear_excel(juego_nombre, n, evento, tabla, convergencia, fecha):
-    """Arma un libro de Excel con el resumen, las frecuencias y la convergencia."""
+def crear_excel(juego_nombre, n, evento, tabla, convergencia):
     libro = Workbook()
     negrita = Font(bold=True, color="FFFFFF")
     relleno = PatternFill("solid", fgColor="4472C4")
@@ -42,7 +41,6 @@ def crear_excel(juego_nombre, n, evento, tabla, convergencia, fecha):
             celda.font = negrita
             celda.fill = relleno
 
-    # Hoja 1: datos generales de la simulación.
     resumen = libro.active
     resumen.title = "Resumen"
     encabezados(resumen, ["Dato", "Valor"])
@@ -54,7 +52,6 @@ def crear_excel(juego_nombre, n, evento, tabla, convergencia, fecha):
         ("Evento seguido", str(evento)),
         ("Frecuencia final del evento", frecuencia_final),
         ("Probabilidad teórica del evento", teorica_evento),
-        ("Fecha", fecha.strftime("%Y-%m-%d %H:%M:%S")),
     ]
     for fila in filas:
         resumen.append(fila)
@@ -63,7 +60,6 @@ def crear_excel(juego_nombre, n, evento, tabla, convergencia, fecha):
     resumen.column_dimensions["A"].width = 32
     resumen.column_dimensions["B"].width = 22
 
-    # Hoja 2: frecuencia observada contra teórica, con gráfica de barras.
     frecuencias = libro.create_sheet("Frecuencias")
     encabezados(frecuencias, ["Resultado", "Observada", "Teórica", "Diferencia"])
     for resultado, fila in tabla.iterrows():
@@ -86,7 +82,8 @@ def crear_excel(juego_nombre, n, evento, tabla, convergencia, fecha):
     barras.width, barras.height = 18, 9
     frecuencias.add_chart(barras, "F2")
 
-    # Hoja 3: convergencia ronda tras ronda, con gráfica de líneas.
+
+
     hoja_conv = libro.create_sheet("Convergencia")
     encabezados(hoja_conv, ["Ronda", "Frecuencia observada", "Probabilidad teórica"])
     for ronda, fila in convergencia.iterrows():
@@ -169,10 +166,9 @@ if st.button("Simular"):
         },
         index=rondas,
     )
-    if rondas[-1] != len(acumuladas):  # Asegura que la última ronda siempre aparezca.
+    if rondas[-1] != len(acumuladas):  
         convergencia.loc[len(acumuladas)] = [acumuladas[-1], teoricas[evento]]
 
-    # Se guarda en la sesión para que los resultados no se borren al descargar el Excel.
     st.session_state["laboratorio"] = {
         "juego": juego_elegido,
         "n": n,
