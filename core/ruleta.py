@@ -15,7 +15,6 @@ APUESTAS = {
 
 
 def girar():
-    """Gira la ruleta y devuelve un número de 0 a 36."""
     return random.randint(0, CASILLAS - 1)
 
 

@@ -19,12 +19,10 @@ def distribucion_suma():
 
 
 def prob_suma(s):
-    """Probabilidad de que la suma de dos dados sea s."""
     return distribucion_suma().get(s, 0)
 
 
 def esperanza_suma():
-    """Valor esperado de la suma de dos dados (da 7)."""
     return esperanza(list(distribucion_suma().items()))
 
 

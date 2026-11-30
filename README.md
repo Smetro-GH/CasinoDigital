@@ -5,5 +5,5 @@ streamlit run app.py
 ```
 Nadamas para comentarle, el codigo es en su mayoria hecho a mano, la unica excepcion es la interfaz en la que si se utilizo un apoyo de la inteligencia artificial, especificamente claude.
 
-Para este proyecto es necesario instalar streamlit con 
-```pip install streamlit```
+Para este proyecto es necesario instalar streamlit y openpyxl (para exportar a Excel) con
+```pip install streamlit openpyxl```
